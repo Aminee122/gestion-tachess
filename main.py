@@ -4,7 +4,7 @@ taches = []
 
 def afficher_menu():
     print("\n=== GESTION DES TACHES ===")
-    print("1. Ajouter une tache   2. Afficher   3. Rechercher   0. Quitter")
+    print("1. Ajouter une tache   2. Afficher   3. Rechercher   4. Modifier   0. Quitter")
 
 
 def ajouter_tache():
@@ -35,6 +35,27 @@ def rechercher_tache():
         print("Aucune tache ne correspond a ce mot-cle.")
 
 
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tache a modifier.")
+        return
+    afficher_taches()
+    saisie = input("Numero de la tache a modifier : ").strip()
+    if not saisie.isdigit():
+        print("Erreur : entrez un numero valide.")
+        return
+    numero = int(saisie)
+    if numero < 1 or numero > len(taches):
+        print("Erreur : cette tache n'existe pas.")
+        return
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if nouveau_titre == "":
+        print("Erreur : le titre ne peut pas etre vide.")
+    else:
+        taches[numero - 1] = nouveau_titre
+        print("Tache modifiee avec succes.")
+
+
 def main():
     choix = ""
     while choix != "0":
@@ -46,6 +67,8 @@ def main():
             afficher_taches()
         elif choix == "3":
             rechercher_tache()
+        elif choix == "4":
+            modifier_tache()
         elif choix == "0":
             print("Au revoir !")
         else:
